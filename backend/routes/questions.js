@@ -16,7 +16,7 @@ router.get("/today/:lifestyle", async (req, res) => {
     res.json({ question });
   } catch (error) {
     console.error("Erreur lors de la récupération de la question :", error);
-    res.status(500).json({ question: "Quelle est ton intention pour aujourd'hui ?" });
+    res.status(500).json({ question: "Comment fixe tu tes objectifs" });
   }
 });
 
