@@ -2,8 +2,8 @@ import { useState, useEffect } from "react";
 
 export default function BeforeStart({ onNext }) {
   const tips = [
-    "Avant de commencer, sais tu ce que cela apporte de faire des dons ? 🍽️",
-    "Avant de commencer, as-tu fait ton lit ? 🛏️",
+    "Avant de commencer, penses tu faire des dons pour la Nature ? 🍽️",
+    "Avant de commencer, as-tu fait ton lit ce matin ? 🛏️",
     "Avant de commencer, prends une grande inspiration 🌿",
     "Avant de commencer, souris à quelqu'un aujourd'hui 😊",
     "Avant de commencer, bois un verre d'eau 💧",
@@ -23,7 +23,8 @@ export default function BeforeStart({ onNext }) {
     "Avant de commencer, félicite-toi pour une petite victoire récente 🏆",
     "Avant de commencer, inspire-toi d'une belle citation ou phrase motivante 💭",
     "Avant de commencer, as tu déjà pensé à faire des dons? 💭",
-    "Avant de commencer, n'oublie pas de manger aux bonnes heures? 💭"
+    "Avant de commencer, n'oublie pas de manger aux bonnes heures? 💭",
+    "Avant de commencer, n'oublie pas de lire 30 minutes par jour à haute voix ? 💭"
   ];
 
   const [tip, setTip] = useState("");

@@ -1,7 +1,8 @@
 import { useState } from "react";
 
-export default function WelcomePage({ onStart }) {
+export default function WelcomePage({ onStart, setStep }) {
   const [answer, setAnswer] = useState("");
+  const [menuOpen, setMenuOpen] = useState(false);
 
   const suggestions = [
     "Investisseur",
@@ -10,6 +11,16 @@ export default function WelcomePage({ onStart }) {
     "Social",
     "Créatif",
     "Sportif",
+    "Aventurier",
+    "Curieux",
+    "Bien-être",
+    "Familial",
+    "Ambitieux",
+    "Artiste",
+    "Humanitaire",
+    "Leader",
+    "Innovateur",
+    "Zen"
   ];
 
   const handleSuggestionClick = (suggestion) => {
@@ -19,19 +30,58 @@ export default function WelcomePage({ onStart }) {
 const handleSubmit = () => {
   if (!answer) return;
   localStorage.setItem("userGoal", answer);
-  onStart(answer); // <-- passe bien answer
+  onStart(answer);
 };
 
 
   return (
     <div className="flex flex-col items-center justify-center min-h-screen px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-sky-100 via-sky-200 to-sky-300">
       <div className="w-full max-w-md sm:max-w-xl md:max-w-2xl p-6 sm:p-12 bg-white rounded-3xl shadow-2xl border border-sky-200 flex flex-col items-center">
+        {/* Menu Button – icône hamburger */}
+        <div className="mb-6 w-full flex justify-end">
+          <button
+            onClick={() => setMenuOpen(!menuOpen)}
+            className="bg-sky-500 w-12 h-12 rounded-full flex flex-col justify-center items-center gap-1 shadow hover:bg-sky-600 transition"
+          >
+            <span className="block w-6 h-0.5 bg-white"></span>
+            <span className="block w-6 h-0.5 bg-white"></span>
+            <span className="block w-6 h-0.5 bg-white"></span>
+          </button>
+        </div>
+
+        {/* Dropdown Menu */}
+        {menuOpen && (
+          <div className="mb-6 w-full bg-white border border-sky-200 rounded-lg shadow-lg flex flex-col">
+            <button
+              className="px-4 py-2 text-left hover:bg-sky-100"
+              onClick={() => alert("Lifestyles clicked")}
+            >
+              Lifestyles
+            </button>
+            <button
+              className="px-4 py-2 text-left hover:bg-sky-100"
+              onClick={() => {
+                  setMenuOpen(false); // fermer le menu
+                  setStep("categories"); // passer au composant CategoryMenu
+                }}
+              >
+              Categories
+            </button>
+            <button
+              className="px-4 py-2 text-left hover:bg-sky-100"
+              onClick={() => alert("Login/Logout/SignUp clicked")}
+            >
+              Login / Logout / SignUp
+            </button>
+          </div>
+        )}
+
         <p className="text-base sm:text-lg md:text-xl mb-2 text-center text-sky-700">
-         Pose toi les bonnes questions
+         Générateur de questions
         </p>
 
         <h1 className="text-4xl sm:text-5xl font-extrabold mb-6 text-center text-sky-900 tracking-tight">
-          Bienvenue sur LifeStyles
+        Lifestyles
         </h1>
 
 

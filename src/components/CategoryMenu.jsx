@@ -1,8 +1,20 @@
 import { useCategoriesStore } from "../store/useCategoriesStore";
 
-function CategoryMenu() {
+function CategoryMenu({ setStep }) {
   const { categories, selectedCategory, setSelectedCategory } =
     useCategoriesStore();
+
+  const handleSelectCategory = (cat) => {
+  // Mettre à jour le store
+  setSelectedCategory(cat.id);
+
+  // Sauvegarder uniquement l’ID dans localStorage
+  localStorage.setItem("selectedCategory", cat.id);
+
+  // Rediriger vers AlertSettings
+  setStep("alerts");
+};
+
 
   return (
     <div className="p-4">
@@ -11,7 +23,7 @@ function CategoryMenu() {
         {categories.map((cat) => (
           <li key={cat.id}>
             <button
-              onClick={() => setSelectedCategory(cat.id)}
+              onClick={() => handleSelectCategory(cat)}
               className={`w-full text-left p-2 rounded ${
                 selectedCategory?.id === cat.id
                   ? "bg-blue-500 text-white"
