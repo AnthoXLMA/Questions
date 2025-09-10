@@ -1,0 +1,9 @@
+backend/
+ ├─ server.js           # point d'entrée Express
+ ├─ routes/
+ │   └─ questions.js   # endpoints pour générer ou récupérer les questions
+ ├─ utils/
+ │   ├─ generateQuestion.js  # code pour appeler OpenAI
+ │   └─ sendPush.js          # code pour envoyer notifications
+ ├─ cron.js            # planification quotidienne des notifications
+ └─ package.json

@@ -1,0 +1,9 @@
+lifestyles/
+ ├─ src/
+ │   ├─ store/        # Zustand store
+ │   ├─ components/   # UI (formulaires, menus, etc.)
+ │   ├─ pages/        # Pages principales
+ │   ├─ App.jsx
+ │   ├─ main.jsx
+ │   └─ styles.css
+ └─ index.html

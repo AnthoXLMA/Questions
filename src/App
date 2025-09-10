@@ -1,0 +1,101 @@
+App
+// import { useState } from "react";
+// import { useGoalsStore } from "./store/useGoalsStore";
+// import categories from "./data/categories.json";
+
+// function App() {
+//   const { goals, addGoal, currentGoal, setCurrentGoal } = useGoalsStore();
+//   const [newGoal, setNewGoal] = useState("");
+//   const [activeCategory, setActiveCategory] = useState(null);
+
+//   const handleAdd = () => {
+//     if (!newGoal || !activeCategory) return;
+//     addGoal({
+//       id: Date.now(),
+//       text: newGoal,
+//       category: activeCategory.id,
+//     });
+//     setNewGoal("");
+//   };
+
+//   // Objectifs filtrés par catégorie active
+//   const filteredGoals = goals.filter(
+//     (g) => g.category === activeCategory?.id
+//   );
+
+//   return (
+//     <div className="p-6">
+//       <h1 className="text-2xl font-bold mb-6">LifeStyles 🌱</h1>
+
+//       {/* Sélection des catégories */}
+//       <div className="flex flex-wrap gap-2 mb-6">
+//         {categories.categories.map((cat) => (
+//           <button
+//             key={cat.id}
+//             onClick={() => setActiveCategory(cat)}
+//             className={`px-4 py-2 rounded-lg border ${
+//               activeCategory?.id === cat.id
+//                 ? "bg-blue-500 text-white border-blue-600"
+//                 : "bg-gray-100 hover:bg-gray-200"
+//             }`}
+//           >
+//             {cat.name}
+//           </button>
+//         ))}
+//       </div>
+
+//       {/* Formulaire ajout objectif (si une catégorie est active) */}
+//       {activeCategory && (
+//         <div className="mb-6">
+//           <h2 className="text-lg font-semibold mb-2">
+//             Objectifs : {activeCategory.name}
+//           </h2>
+
+//           <div className="flex gap-2">
+//             <input
+//               type="text"
+//               placeholder={`Nouvel objectif (${activeCategory.name})`}
+//               value={newGoal}
+//               onChange={(e) => setNewGoal(e.target.value)}
+//               className="border p-2 rounded flex-grow"
+//             />
+//             <button
+//               onClick={handleAdd}
+//               className="bg-blue-500 text-white px-4 py-2 rounded disabled:bg-gray-400"
+//               disabled={!newGoal}
+//             >
+//               Ajouter
+//             </button>
+//           </div>
+//         </div>
+//       )}
+
+//       {/* Liste des objectifs */}
+//       {activeCategory && (
+//         <ul>
+//           {filteredGoals.length === 0 ? (
+//             <li className="text-gray-500">
+//               Aucun objectif pour cette catégorie.
+//             </li>
+//           ) : (
+//             filteredGoals.map((g) => (
+//               <li
+//                 key={g.id}
+//                 onClick={() => setCurrentGoal(g.id)}
+//                 className={`p-2 mb-2 rounded cursor-pointer ${
+//                   currentGoal?.id === g.id
+//                     ? "bg-blue-100 border border-blue-400"
+//                     : "bg-gray-100"
+//                 }`}
+//               >
+//                 {g.text}
+//               </li>
+//             ))
+//           )}
+//         </ul>
+//       )}
+//     </div>
+//   );
+// }
+
+// export default App;

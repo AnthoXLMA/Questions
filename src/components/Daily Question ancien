@@ -1,0 +1,50 @@
+Daily Question
+import { useState } from "react";
+import { useQuestionsStore } from "../store/useQuestionsStore";
+
+export default function DailyQuestion({ onFinish }) {
+  const getCurrentQuestion = useQuestionsStore((state) => state.getCurrentQuestion);
+  const answerCurrentQuestion = useQuestionsStore((state) => state.answerCurrentQuestion);
+  const currentIndex = useQuestionsStore((state) => state.currentIndex);
+  const [answer, setAnswer] = useState("");
+
+  const [question, setQuestion] = useState("");
+
+  const handleSubmit = () => {
+    if (!answer) return;
+    answerCurrentQuestion(answer);
+    setAnswer("");
+    if (!getCurrentQuestion()) onFinish(); // toutes les questions terminées
+  };
+
+
+  useEffect(() => {
+    if (!userLifestyle) return;
+
+    fetch(`/api/questions/today/${userLifestyle}`)
+      .then(res => res.json())
+      .then(data => setQuestion(data.question))
+      .catch(err => console.error(err));
+  }, [userLifestyle]);
+
+
+  if (!question) return <p>Bravo ! Toutes les questions ont été répondues pour aujourd'hui 🎉</p>;
+
+  return (
+    <div className="flex flex-col items-center justify-center min-h-screen px-4">
+      <h2 className="text-2xl font-bold mb-4 text-center">{question}</h2>
+      <textarea
+        value={answer}
+        onChange={(e) => setAnswer(e.target.value)}
+        className="w-full max-w-md p-4 mb-4 rounded-lg border border-gray-300"
+        placeholder="Écris ta réponse ici..."
+      />
+      <button
+        onClick={handleSubmit}
+        className="bg-blue-500 hover:bg-blue-600 text-white px-6 py-2 rounded-lg"
+      >
+        Valider
+      </button>
+    </div>
+  );
+}
