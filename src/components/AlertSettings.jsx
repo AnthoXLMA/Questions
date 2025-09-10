@@ -18,7 +18,7 @@ export default function AlertSettings({ onNext }) {
       <div className="w-full max-w-md sm:max-w-xl md:max-w-2xl p-6 sm:p-12 bg-white rounded-3xl shadow-2xl border border-sky-200 flex flex-col items-center">
 
         <h2 className="text-3xl sm:text-4xl font-bold mb-6 text-center text-sky-900 tracking-tight">
-          Programme tes alertes
+          Programme d'alerte
         </h2>
 
         {/* Choix de la récurrence */}
@@ -44,7 +44,7 @@ export default function AlertSettings({ onNext }) {
         {recurrence === 24 && (
           <div className="flex flex-col items-center w-full mb-6">
             <label className="mb-2 font-medium text-sky-700 text-lg sm:text-xl">
-              Heure de réception :
+              Heure :
             </label>
             <input
               type="time"

@@ -6,6 +6,8 @@ import LifestyleQuestions from "./components/LifestyleQuestions";
 import BeforeStart from "./components/BeforeStart";
 import { useLifestyleStore } from "./store/useLifestyleStore";
 import DailyQuestion from "./components/DailyQuestion";
+import CategoryMenu from "./components/CategoryMenu";
+
 
 function App() {
   const { selectLifestyle } = useLifestyleStore();
@@ -65,18 +67,18 @@ function App() {
   return (
     <div className="min-h-screen bg-gradient-to-b from-sky-100 via-sky-200 to-sky-300 flex items-center justify-center px-4 sm:px-6 lg:px-8">
       <div className="w-full max-w-md sm:max-w-xl md:max-w-2xl p-6 sm:p-12 bg-white rounded-3xl shadow-2xl border border-sky-200">
-
-        {step === "welcome" && <WelcomePage onStart={handleGoalAnswer} />}
+        {step === "welcome" && <WelcomePage onStart={handleGoalAnswer} setStep={setStep} />}
         {step === "timing" && <GoalTiming onSelect={handleTimingSelect} />}
         {step === "alerts" && <AlertSettings onNext={handleAlertsStart} />}
         {step === "beforeStart" && <BeforeStart onNext={handleStartQuestions} />}
-{/*        {step === "questions" && <LifestyleQuestions />}
-*/}      {step === "questions" && (
-            <DailyQuestion
-              userLifestyle={localStorage.getItem("userGoal")}
-              onFinish={() => alert("Félicitations, tu as terminé les questions du jour !")}
-            />
-          )}
+        {step === "questions" && (
+          <DailyQuestion
+            // userLifestyle={localStorage.getItem("userGoal")}
+            userGoal={localStorage.getItem("selectedCategory") || localStorage.getItem("userGoal")}
+            onFinish={() => alert("Félicitations, tu as terminé les questions du jour !")}
+          />
+        )}
+        {step === "categories" && <CategoryMenu setStep={setStep} />}
       </div>
     </div>
   );

@@ -1,0 +1,12 @@
+{
+  "categories": [
+    { "id": "pro", "name": "Professionnel" },
+    { "id": "fam", "name": "Familial" },
+    { "id": "ali", "name": "Alimentaire" },
+    { "id": "mai", "name": "Maison" },
+    { "id": "fin", "name": "Financier" },
+    { "id": "soc", "name": "Social" },
+    { "id": "spo", "name": "Sportif" },
+    { "id": "lov", "name": "Amour" }
+  ]
+}
