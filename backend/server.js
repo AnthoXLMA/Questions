@@ -16,9 +16,9 @@ const openai = new OpenAI({
 app.get("/api/test", async (req, res) => {
   try {
     const response = await openai.chat.completions.create({
-      model: "gpt-3.5-turbo",
-      messages: [{ role: "user", content: "Hello World" }]
-    });
+    model: "gpt-3.5-turbo",
+    messages: [{ role: "user", content: "Hello World" }]
+  });
     res.json(response);
   } catch (err) {
     res.status(500).json({ error: err.message });

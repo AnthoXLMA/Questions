@@ -1,30 +1,18 @@
 import { useState, useEffect } from "react";
 
-export default function DailyQuestion({ onFinish, userLifestyle }) {
+export default function DailyQuestion({ onFinish, userGoal }) {
   const [question, setQuestion] = useState("");
   const [answer, setAnswer] = useState("");
 
-  useEffect(() => {
-  const userLifestyle = localStorage.getItem("userGoal") || "bienetre";
-
-  fetch(`/api/questions/today/${userLifestyle}`)
-    .then(res => res.json())
-    .then(data => setQuestion(data.question))
-    .catch(err => {
-      console.error(err);
-      setQuestion("Quelle est ton intention pour aujourd'hui ?");
-    });
-}, []);
-
 
   useEffect(() => {
-    if (!userLifestyle) return;
+    if (!userGoal) return;
 
-    fetch(`/api/questions/today/${userLifestyle}`)
+    fetch(`/api/questions/today/${userGoal}`)
       .then(res => res.json())
       .then(data => setQuestion(data.question))
       .catch(err => console.error(err));
-  }, [userLifestyle]);
+  }, [userGoal]);
 
   const handleSubmit = () => {
     if (!answer) return;
@@ -33,7 +21,7 @@ export default function DailyQuestion({ onFinish, userLifestyle }) {
     fetch(`/api/questions/answer`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ lifestyle: userLifestyle, answer }),
+      body: JSON.stringify({ lifestyle: userGoal, answer }),
     });
 
     setAnswer("");
@@ -50,7 +38,7 @@ export default function DailyQuestion({ onFinish, userLifestyle }) {
         value={answer}
         onChange={(e) => setAnswer(e.target.value)}
         className="w-full max-w-md p-4 mb-4 rounded-lg border border-gray-300"
-        placeholder="Écris ta réponse ici..."
+        placeholder="Ecris tes notes sur un papier."
       />
       <button
         onClick={handleSubmit}
